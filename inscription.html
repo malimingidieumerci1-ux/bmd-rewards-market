@@ -46,6 +46,7 @@ button {
 </style>
 </head>
 <body>
+
 <div class="container">
   <h2>BMD Rewards & Market</h2>
   <p>Créer votre compte</p>
@@ -54,10 +55,10 @@ button {
     <input id="name" type="text" placeholder="Votre nom complet" required>
     <input id="email" type="email" placeholder="Votre adresse e-mail" required>
     <input id="password" type="password" placeholder="Créer un mot de passe (6 caractères minimum)" minlength="6" required>
-    <button type="submit">Créer mon compte</button>
+    <button id="signupButton" type="submit">Créer mon compte</button>
   </form>
 
-  <p id="message"></p>
+  <p id="message" role="status"></p>
 </div>
 
 <script type="module">
@@ -70,35 +71,53 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const form = document.getElementById('signupForm');
 const message = document.getElementById('message');
-message.textContent = 'JavaScript fonctionne';
+const button = document.getElementById('signupButton');
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-alert('Le bouton fonctionne');
+
+  button.disabled = true;
+  button.textContent = 'Création en cours...';
+  message.textContent = 'Connexion au serveur...';
+
   const name = document.getElementById('name').value.trim();
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
 
-  message.textContent = 'Création du compte en cours...';
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: 'https://malimingidieumerci1-ux.github.io/bmd-rewards-market/'
+      }
+    });
 
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-  data: { full_name: name },
-  emailRedirectTo: 'https://malimingidieumerci1-ux.github.io/bmd-rewards-market/'
+    if (error) {
+      message.textContent = 'Erreur : ' + error.message;
+      button.disabled = false;
+      button.textContent = 'Créer mon compte';
+      return;
     }
-    }
-  });
 
-  if (error) {
-    message.textContent = 'Erreur : ' + error.message;
-    return;
+    if (data.session) {
+      message.textContent = 'Compte créé avec succès. Redirection...';
+      window.location.assign('https://malimingidieumerci1-ux.github.io/bmd-rewards-market/');
+    } else {
+      message.textContent = 'Inscription envoyée. Consultez votre e-mail pour confirmer votre compte.';
+      button.disabled = false;
+      button.textContent = 'Créer mon compte';
+      form.reset();
+    }
+
+  } catch (error) {
+    message.textContent = 'Erreur technique : ' + error.message;
+    button.disabled = false;
+    button.textContent = 'Créer mon compte';
   }
-
-  message.textContent = 'Inscription envoyée. Vérifiez votre adresse e-mail si une confirmation est demandée.';
-  form.reset();
-  window.location.href = 'https://malimingidieumerci1-ux.github.io/bmd-rewards-market/';
 });
 </script>
+
 </body>
 </html>
