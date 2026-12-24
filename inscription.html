@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer un compte - BMD Rewards & Market</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #172033;
+}
+.container {
+  max-width: 420px;
+  margin: 45px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #0002;
+}
+h2 { text-align: center; color: #173b72; }
+p { text-align: center; color: #667085; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ccd3df;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #173b72;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+#message { margin-top: 15px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>BMD Rewards & Market</h2>
+  <p>Créer votre compte</p>
+
+  <form id="signupForm">
+    <input id="name" type="text" placeholder="Votre nom complet" required>
+    <input id="email" type="email" placeholder="Votre adresse e-mail" required>
+    <input id="password" type="password" placeholder="Créer un mot de passe (6 caractères minimum)" minlength="6" required>
+    <button type="submit">Créer mon compte</button>
+  </form>
+
+  <p id="message"></p>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'yqcnxkqjtxugqpebhsrw';
+const SUPABASE_ANON_KEY = 'sb_publishable_3ej6C4GBjy7K5ciWclNDOQ_uvDKIHki';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const form = document.getElementById('signupForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  message.textContent = 'Création du compte en cours...';
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  if (error) {
+    message.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Inscription envoyée. Vérifiez votre adresse e-mail si une confirmation est demandée.';
+  form.reset();
+});
+</script>
+</body>
+</html>
