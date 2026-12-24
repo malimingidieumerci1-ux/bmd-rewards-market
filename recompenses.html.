@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Compte récompenses - BMD</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #17243a;
+      padding: 22px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #35d39a;
+      font-size: 24px;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e304a;
+      border: 1px solid #344b68;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #35d39a;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #d1d9e5;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      text-align: center;
+      font-size: 38px;
+      font-weight: bold;
+      color: #35d39a;
+      margin: 20px 0;
+    }
+
+    .price small {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    ul {
+      padding-left: 22px;
+      color: #d1d9e5;
+      line-height: 2;
+    }
+
+    .payment {
+      background: #142d32;
+      border: 1px solid #35d39a;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+
+    .payment strong {
+      color: #35d39a;
+    }
+
+    .notice {
+      font-size: 13px;
+      color: #facc15;
+      margin-top: 15px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: #35d39a;
+      text-decoration: none;
+      margin-top: 25px;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      padding: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>BMD REWARDS & MARKET</h1>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>Compte récompenses</h2>
+
+    <p>
+      Rejoignez notre plateforme, regardez des vidéos,
+      partagez des contenus et gagnez des étoiles.
+    </p>
+
+    <div class="price">
+      5 $ <small>/ paiement unique</small>
+    </div>
+
+    <h3>Vos avantages :</h3>
+
+    <ul>
+      <li>Regarder des vidéos.</li>
+      <li>Gagner une étoile après chaque vidéo regardée jusqu'à la fin.</li>
+      <li>Gagner une étoile lorsqu'un partage de vidéo atteint 50 vues vérifiées.</li>
+      <li>Gagner une étoile lorsqu'un article partagé atteint 50 vues vérifiées.</li>
+      <li>Accéder à votre espace personnel.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Effectuer le paiement</h2>
+
+    <p>
+      Pour créer votre compte récompenses,
+      effectuez un paiement unique de 5 $ par Airtel Money.
+    </p>
+
+    <div class="payment">
+      <p>Moyen de paiement : <strong>Airtel Money</strong></p>
+      <p>Numéro : <strong>0983781693</strong></p>
+      <p>Nom du bénéficiaire : <strong>BAHATI NICKSON</strong></p>
+      <p>Montant : <strong>5 $</strong></p>
+    </div>
+
+    <p class="notice">
+      Important : conservez votre référence de transaction.
+      Votre compte sera activé uniquement après vérification
+      de votre paiement.
+    </p>
+  </div>
+
+  <a class="back" href="index.html">← Retour à l'accueil</a>
+
+</main>
+
+<footer>
+  © 2026 BMD Rewards & Market
+</footer>
+
+</body>
+</html>
