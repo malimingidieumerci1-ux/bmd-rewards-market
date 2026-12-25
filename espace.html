@@ -70,8 +70,19 @@
         window.location.href = 'connexion.html';
         return;
       }
+      const { data: profil, error: erreurProfil } = await supabase
+  .from('profiles')
+  .select('role')
+  .eq('id', data.session.user.id)
+  .single();
 
-      document.getElementById('email').textContent =
+if (erreurProfil) {
+  alert('Impossible de charger votre profil.');
+  return;
+}
+
+document.body.dataset.role = profil.role;
+  document.getElementById('email').textContent =
         'Connecté avec : ' + data.session.user.email;
       const nom = data.session.user.user_metadata.full_name;
 
