@@ -171,5 +171,46 @@
   © 2026 BMD Rewards & Market
 </footer>
 
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://yqcnxkqjtxugqpebhsrw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3ej6C4GBjy7K5ciWclNDOQ_uvDKIHki';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const espaceEtoiles = document.createElement('div');
+espaceEtoiles.style.cssText = 'background:white;padding:20px;margin:20px auto;border-radius:12px;text-align:center;max-width:450px;font-size:20px;';
+espaceEtoiles.textContent = 'Chargement de vos étoiles...';
+document.body.prepend(espaceEtoiles);
+
+async function chargerEtoiles() {
+  const { data: sessionData } = await supabase.auth.getSession();
+
+  if (!sessionData.session) {
+    espaceEtoiles.textContent = 'Connectez-vous pour voir vos étoiles.';
+    return;
+  }
+
+  const user = sessionData.session.user;
+
+  const { data, error } = await supabase
+    .from('stars')
+    .select('quantity')
+    .eq('user_id', user.id);
+
+  if (error) {
+    espaceEtoiles.textContent = 'Impossible de charger vos étoiles.';
+    return;
+  }
+
+  const total = data.reduce((somme, etoile) => somme + (etoile.quantity || 0), 0);
+
+  espaceEtoiles.textContent = '⭐ Mes étoiles : ' + total;
+}
+
+chargerEtoiles();
+          </script>
+  
 </body>
 </html>
