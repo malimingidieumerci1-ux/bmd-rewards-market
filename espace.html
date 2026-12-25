@@ -105,9 +105,7 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('full_name, role, create_at')
-    .order('create_at', { ascending: false });
-
+    .select('full_name, role');
   if (error) {
     liste.textContent = 'Erreur : ' + error.message;
     return;
