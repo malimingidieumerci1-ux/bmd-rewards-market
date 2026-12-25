@@ -77,7 +77,7 @@
   .single();
 
 if (erreurProfil) {
-  alert('Impossible de charger votre profil.');
+  alert('Erreur profil : ' + erreurProfil.message);
   return;
 }
 
