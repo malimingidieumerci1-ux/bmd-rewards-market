@@ -125,4 +125,25 @@
   </footer>
 
 </body>
+  
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://yqcnxkqjtxugqpebhsrw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3ej6C4GBjy7K5ciWclNDOQ_uvDKIHki';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const { data } = await supabase.auth.getSession();
+
+if (data.session) {
+  const lien = document.querySelector('a[href="connexion.html"]');
+
+  if (lien) {
+    lien.href = 'espace.html';
+    lien.textContent = 'Mon espace personnel';
+  }
+}
+</script>
+  
 </html>
