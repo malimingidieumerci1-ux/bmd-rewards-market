@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon espace - BMD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      margin: 0;
+      padding: 25px;
+      text-align: center;
+    }
+    .espace {
+      max-width: 450px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+    }
+    a, button {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 7px;
+      background: #0759bd;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button {
+      background: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <div class="espace">
+    <h1>Mon espace personnel</h1>
+    <p>Bienvenue sur BMD !</p>
+    <p id="email">Vérification de votre compte...</p>
+
+    <a href="recompenses.html">Mon espace récompenses</a>
+    <a href="boutique.html">Mon espace boutique</a>
+
+    <button id="deconnexion">Se déconnecter</button>
+  </div>
+
+  <script type="module">
+    import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://yqcnxkqjtxugqpebhsrw.supabase.co';
+
+    // Remplace cette valeur par ta Publishable key
+    // déjà utilisée dans connexion.html.
+    const SUPABASE_KEY = 'sb_publishable_3ej6C4GBjy7K5ciWclNDOQ_uvDKIHki';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function verifierConnexion() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.href = 'connexion.html';
+        return;
+      }
+
+      document.getElementById('email').textContent =
+        'Connecté avec : ' + data.session.user.email;
+    }
+
+    verifierConnexion();
+
+    document.getElementById('deconnexion').addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+
+      if (!error) {
+        window.location.href = 'connexion.html';
+      }
+    });
+  </script>
+</body>
+</html>
