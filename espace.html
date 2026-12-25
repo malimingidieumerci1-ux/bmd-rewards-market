@@ -99,7 +99,29 @@ if (nom) {
   document.getElementById('nom').textContent = 'Bienvenue, ' + nom + ' !';
 }
     }
+document.getElementById('voir-membres').addEventListener('click', async () => {
+  const liste = document.getElementById('liste-membres');
+  liste.textContent = 'Chargement des membres...';
 
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('full_name, role, create_at')
+    .order('create_at', { ascending: false });
+
+  if (error) {
+    liste.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  liste.innerHTML = '';
+
+  data.forEach(membre => {
+    const ligne = document.createElement('p');
+    ligne.textContent =
+      (membre.full_name || 'Sans nom') + ' — ' + membre.role;
+    liste.appendChild(ligne);
+  });
+});
     verifierConnexion();
 
     document.getElementById('deconnexion').addEventListener('click', async () => {
