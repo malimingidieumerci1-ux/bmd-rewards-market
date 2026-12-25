@@ -42,6 +42,10 @@
 <body>
   <div class="espace">
     <h1>Mon espace personnel</h1>
+    <div id="espace-owner" style="display:none;">
+  <h2>Administration BMD</h2>
+  <p>Bienvenue dans votre espace propriétaire.</p>
+    </div>
     <p id="nom">Bienvenue sur BMD !</p>
     <p id="email">Vérification de votre compte...</p>
 
@@ -82,6 +86,9 @@ if (erreurProfil) {
 }
 
 document.body.dataset.role = profil.role;
+      if (profil.role === 'owner') {
+  document.getElementById('espace-owner').style.display = 'block';
+    }
   document.getElementById('email').textContent =
         'Connecté avec : ' + data.session.user.email;
       const nom = data.session.user.user_metadata.full_name;
