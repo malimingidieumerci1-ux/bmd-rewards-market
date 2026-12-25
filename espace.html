@@ -161,6 +161,34 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
       });
 
       ligne.appendChild(reactiver);
+      const supprimer = document.createElement('button');
+supprimer.textContent = 'Supprimer';
+
+supprimer.addEventListener('click', async () => {
+  const confirmation = confirm(
+    'Attention ! Veux-tu vraiment supprimer définitivement ce membre ?'
+  );
+
+  if (!confirmation) return;
+
+  const { data: resultat, error } =
+    await supabase.functions.invoke('manage-members', {
+      body: {
+        action: 'delete',
+        user_id: membre.id
+      }
+    });
+
+  if (error) {
+    alert('Erreur : ' + error.message);
+    return;
+  }
+
+  alert(resultat.message);
+  document.getElementById('voir-membres').click();
+});
+
+ligne.appendChild(supprimer);
     }
 
     liste.appendChild(ligne);
