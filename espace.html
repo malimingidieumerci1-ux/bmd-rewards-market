@@ -105,7 +105,8 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('full_name, role');
+    .select('id, full_name, role');
+
   if (error) {
     liste.textContent = 'Erreur : ' + error.message;
     return;
@@ -114,9 +115,54 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
   liste.innerHTML = '';
 
   data.forEach(membre => {
-    const ligne = document.createElement('p');
-    ligne.textContent =
+    const ligne = document.createElement('div');
+
+    const nom = document.createElement('p');
+    nom.textContent =
       (membre.full_name || 'Sans nom') + ' — ' + membre.role;
+
+    ligne.appendChild(nom);
+
+    if (membre.role !== 'owner') {
+      const suspendre = document.createElement('button');
+      suspendre.textContent = 'Suspendre';
+
+      suspendre.addEventListener('click', async () => {
+        if (!confirm('Veux-tu suspendre ce membre ?')) return;
+
+        const { data: resultat, error } =
+          await supabase.functions.invoke('manage-members', {
+            body: {
+              action: 'suspend',
+              user_id: membre.id
+            }
+          });
+
+        alert(error ? error.message : resultat.message);
+      });
+
+      ligne.appendChild(suspendre);
+
+      const reactiver = document.createElement('button');
+      reactiver.textContent = 'Réactiver';
+
+      reactiver.addEventListener('click', async () => {
+        if (!confirm('Veux-tu réactiver ce membre ?')) return;
+
+        const { data: resultat, error } =
+          await supabase.functions.invoke('manage-members', {
+            body: {
+              action: 'unsuspend',
+              user_id: membre.id
+            }
+          });
+
+        alert(error ? error.message : resultat.message);
+      });
+
+      ligne.appendChild(reactiver);
+    }
+
     liste.appendChild(ligne);
   });
 });
