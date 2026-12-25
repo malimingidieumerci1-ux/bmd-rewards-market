@@ -42,7 +42,7 @@
 <body>
   <div class="espace">
     <h1>Mon espace personnel</h1>
-    <p>Bienvenue sur BMD !</p>
+    <p id="nom">Bienvenue sur BMD !</p>
     <p id="email">Vérification de votre compte...</p>
 
     <a href="recompenses.html">Mon espace récompenses</a>
@@ -73,6 +73,11 @@
 
       document.getElementById('email').textContent =
         'Connecté avec : ' + data.session.user.email;
+      const nom = data.session.user.user_metadata.full_name;
+
+if (nom) {
+  document.getElementById('nom').textContent = 'Bienvenue, ' + nom + ' !';
+}
     }
 
     verifierConnexion();
