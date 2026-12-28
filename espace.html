@@ -172,7 +172,7 @@ supprimer.addEventListener('click', async () => {
   if (!confirmation) return;
 
   const { data: resultat, error } =
-    await supabase.functions.invoke('manage-members', {
+  await supabase.functions.invoke('super-service', {
       body: {
         action: 'delete',
         user_id: membre.id
