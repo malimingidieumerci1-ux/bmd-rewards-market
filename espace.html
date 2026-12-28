@@ -131,7 +131,7 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
         if (!confirm('Veux-tu suspendre ce membre ?')) return;
 
         const { data: resultat, error } =
-          await supabase.functions.invoke('manage-members', {
+          await supabase.functions.invoke('super-service', {
             body: {
               action: 'suspend',
               user_id: membre.id
@@ -150,7 +150,7 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
         if (!confirm('Veux-tu réactiver ce membre ?')) return;
 
         const { data: resultat, error } =
-          await supabase.functions.invoke('manage-members', {
+          await supabase.functions.invoke('super-service', {
             body: {
               action: 'unsuspend',
               user_id: membre.id
