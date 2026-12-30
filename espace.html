@@ -138,7 +138,23 @@ document.getElementById('voir-membres').addEventListener('click', async () => {
             }
           });
 
-        alert(error ? error.message : resultat.message);
+       if (error) {
+  let details = error.message;
+
+  if (error.context) {
+    try {
+      const body = await error.context.json();
+      details += ' — ' + (body.error || JSON.stringify(body));
+    } catch (e) {
+      details += ' — Réponse illisible';
+    }
+  }
+
+  alert('Erreur : ' + details);
+  return;
+}
+
+alert(resultat.message); 
       });
 
       ligne.appendChild(suspendre);
